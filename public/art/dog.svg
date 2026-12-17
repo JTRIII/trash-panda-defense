@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" width="120" height="110">
+  <!-- Guard dog: floppy ears, red collar with a gold tag. -->
+  <g transform="translate(60,52)" stroke="#33313b" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="0" cy="0" rx="40" ry="38" fill="#c8874a"/>
+    <path d="M-30 -28 Q-58 -28 -54 8 Q-50 26 -36 14 Q-34 -6 -30 -28 Z" fill="#7a4b2a"/>
+    <path d="M30 -28 Q58 -28 54 8 Q50 26 36 14 Q34 -6 30 -28 Z" fill="#7a4b2a"/>
+    <path d="M-30 32 Q0 44 30 32 L31 42 Q0 54 -31 42 Z" fill="#e5484d"/>
+    <circle cx="0" cy="50" r="6" fill="#f2c94c"/>
+    <g stroke="none">
+      <ellipse cx="-12" cy="-22" rx="16" ry="8" fill="#dba06a"/>
+      <ellipse cx="14" cy="-10" rx="12" ry="11" fill="#7a4b2a" opacity="0.5"/>
+      <ellipse cx="0" cy="16" rx="24" ry="17" fill="#f3dcc0"/>
+      <circle cx="-15" cy="-6" r="6.5" fill="#1d1d1d"/>
+      <circle cx="15" cy="-6" r="6.5" fill="#1d1d1d"/>
+      <circle cx="-13" cy="-8" r="2.5" fill="#fff"/>
+      <circle cx="17" cy="-8" r="2.5" fill="#fff"/>
+      <ellipse cx="0" cy="8" rx="9" ry="6" fill="#1d1d1d"/>
+      <path d="M-5 22 Q0 32 5 22 Z" fill="#ff7b8a"/>
+    </g>
+    <path d="M-9 19 Q-4 24 0 18 Q4 24 9 19" fill="none" stroke="#1d1d1d" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

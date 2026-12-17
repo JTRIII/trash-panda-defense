@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- "Watch an ad" icon. -->
+  <g stroke="#2b2b36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 6 L32 16 L40 6" fill="none"/>
+    <rect x="6" y="16" width="52" height="40" rx="8" fill="#5b6170"/>
+    <rect x="12" y="22" width="40" height="28" rx="4" fill="#7fd1ff"/>
+    <path d="M27 28 L39 36 L27 44 Z" fill="#ffffff"/>
+  </g>
+</svg>

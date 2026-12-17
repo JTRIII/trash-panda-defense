@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" width="140" height="130">
+  <!-- Hard Hat raccoon: the normal raccoon wearing a yellow construction helmet. -->
+  <g transform="translate(70,72)" stroke="#33313b" stroke-width="3" stroke-linejoin="round">
+    <circle cx="-44" cy="-30" r="17" fill="#5b6170"/>
+    <circle cx="44" cy="-30" r="17" fill="#5b6170"/>
+    <ellipse cx="0" cy="2" rx="60" ry="48" fill="#9aa1ad"/>
+    <g stroke="none">
+      <ellipse cx="0" cy="26" rx="40" ry="22" fill="#f4f1ec"/>
+      <ellipse cx="-23" cy="6" rx="24" ry="14" fill="#2f3340" transform="rotate(-12 -23 6)"/>
+      <ellipse cx="23" cy="6" rx="24" ry="14" fill="#2f3340" transform="rotate(12 23 6)"/>
+      <circle cx="-21" cy="6" r="8.5" fill="#111"/>
+      <circle cx="21" cy="6" r="8.5" fill="#111"/>
+      <circle cx="-18" cy="3" r="3.2" fill="#fff"/>
+      <circle cx="24" cy="3" r="3.2" fill="#fff"/>
+      <ellipse cx="0" cy="25" rx="8" ry="6" fill="#222"/>
+    </g>
+    <path d="M-30 -2 L-12 2 M30 -2 L12 2" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-8 37 L8 37" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-50 -14 Q-50 -64 0 -64 Q50 -64 50 -14 Z" fill="#ffc928"/>
+    <path d="M-66 -14 L66 -14 Q66 -4 56 -4 L-56 -4 Q-66 -4 -66 -14 Z" fill="#f0a800"/>
+    <path d="M-8 -63 L-8 -16 L8 -16 L8 -63" fill="#f0a800"/>
+    <ellipse cx="-24" cy="-44" rx="9" ry="5" fill="#fff2b0" stroke="none" transform="rotate(-30 -24 -44)"/>
+  </g>
+</svg>

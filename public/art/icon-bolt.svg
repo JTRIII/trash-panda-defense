@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Electrify upgrade. -->
+  <path d="M38 4 L12 36 L29 36 L22 60 L52 24 L34 24 L42 4 Z" fill="#ffd23f" stroke="#2b2b36" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M36 9 L19 31" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/>
+</svg>

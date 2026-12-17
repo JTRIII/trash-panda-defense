@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- The "trash" currency: a dented food tin. -->
+  <g stroke="#2b2b36" stroke-width="3" stroke-linejoin="round">
+    <path d="M14 14 L50 14 L50 52 Q32 58 14 52 Z" fill="#c9ced6"/>
+    <path d="M14 22 L50 22 L50 44 Q32 49 14 44 Z" fill="#e5484d"/>
+    <ellipse cx="32" cy="14" rx="18" ry="6" fill="#eef0f3"/>
+  </g>
+  <rect x="16" y="30" width="32" height="5" fill="#ffd23f"/>
+  <ellipse cx="32" cy="14" rx="10" ry="2.5" fill="#c9ced6"/>
+  <path d="M19 24 L19 42" stroke="#ff8a8e" stroke-width="3" stroke-linecap="round"/>
+</svg>

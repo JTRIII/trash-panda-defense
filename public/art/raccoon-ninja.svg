@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" width="140" height="130">
+  <!-- Ninja raccoon: black hood with a red headband, only the eyes showing. -->
+  <g transform="translate(70,72)" stroke="#16161d" stroke-width="3" stroke-linejoin="round">
+    <circle cx="-42" cy="-40" r="18" fill="#22232e"/>
+    <circle cx="42" cy="-40" r="18" fill="#22232e"/>
+    <ellipse cx="0" cy="0" rx="60" ry="50" fill="#2c2e3b"/>
+    <path d="M-60 -20 Q0 -34 60 -20 L60 -6 Q0 -20 -60 -6 Z" fill="#e23b3b"/>
+    <path d="M58 -14 L80 -24 L76 -10 Z M60 -12 L78 0 L64 2 Z" fill="#e23b3b"/>
+    <g stroke="none">
+      <circle cx="-42" cy="-40" r="8" fill="#3c3e4e"/>
+      <circle cx="42" cy="-40" r="8" fill="#3c3e4e"/>
+      <path d="M-50 -2 Q0 -10 50 -2 L46 20 Q0 12 -46 20 Z" fill="#9aa1ad"/>
+      <ellipse cx="-21" cy="7" rx="12" ry="7" fill="#fff"/>
+      <ellipse cx="21" cy="7" rx="12" ry="7" fill="#fff"/>
+      <circle cx="-17" cy="7" r="5" fill="#111"/>
+      <circle cx="25" cy="7" r="5" fill="#111"/>
+    </g>
+    <path d="M-34 -2 L-10 4 M34 -2 L10 4" stroke="#16161d" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

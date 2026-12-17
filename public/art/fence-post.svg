@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 56" width="24" height="56">
+  <!-- One white picket. The game places many of these around the can. -->
+  <path d="M3 14 L12 3 L21 14 L21 53 L3 53 Z" fill="#f3ead8" stroke="#4a3a2a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M7 15 L7 50" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M17 18 L17 50" stroke="#d8ccb4" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

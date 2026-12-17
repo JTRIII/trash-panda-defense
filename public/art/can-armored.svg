@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170">
+  <!-- Tier 9: an armored dumpster: steel plates, rivets, warning stripes, spiky lid. -->
+  <g stroke="#15181d" stroke-width="3.5" stroke-linejoin="round">
+    <circle cx="40" cy="152" r="13" fill="#2b2b36"/>
+    <circle cx="160" cy="152" r="13" fill="#2b2b36"/>
+    <path d="M12 52 L188 52 L178 148 L22 148 Z" fill="#6b7480"/>
+    <path d="M8 34 L98 26 L100 52 L8 52 Z" fill="#3a3f48"/>
+    <path d="M102 26 L192 34 L192 52 L100 52 Z" fill="#434954"/>
+    <path d="M20 34 L28 14 L36 32 Z M54 30 L62 10 L70 29 Z M130 29 L138 10 L146 30 Z M164 32 L172 14 L180 34 Z" fill="#c9ced6"/>
+    <rect x="4" y="50" width="192" height="12" rx="4" fill="#4a525d"/>
+  </g>
+  <rect x="24" y="118" width="152" height="22" fill="#f2c230"/>
+  <g fill="#1b1e24">
+    <path d="M30 118 L44 118 L34 140 L20 140 Z"/><path d="M58 118 L72 118 L62 140 L48 140 Z"/>
+    <path d="M86 118 L100 118 L90 140 L76 140 Z"/><path d="M114 118 L128 118 L118 140 L104 140 Z"/>
+    <path d="M142 118 L156 118 L146 140 L132 140 Z"/><path d="M170 118 L180 118 L174 140 L160 140 Z"/>
+  </g>
+  <g fill="none" stroke="#4a525d" stroke-width="4">
+    <path d="M100 66 L100 116"/><path d="M18 92 L182 92"/>
+  </g>
+  <g fill="#c9ced6" stroke="#15181d" stroke-width="1.5">
+    <circle cx="28" cy="72" r="4"/><circle cx="90" cy="72" r="4"/><circle cx="110" cy="72" r="4"/><circle cx="172" cy="72" r="4"/>
+    <circle cx="30" cy="106" r="4"/><circle cx="90" cy="106" r="4"/><circle cx="110" cy="106" r="4"/><circle cx="170" cy="106" r="4"/>
+  </g>
+  <path d="M26 68 L30 112" stroke="#9aa3ae" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="40" cy="152" r="4" fill="#8b9099"/>
+  <circle cx="160" cy="152" r="4" fill="#8b9099"/>
+</svg>

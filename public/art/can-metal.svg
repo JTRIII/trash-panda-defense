@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 180" width="150" height="180">
+  <!-- Can tier 3: the classic ribbed metal trash can. -->
+  <g stroke="#2b2b36" stroke-width="3.5" stroke-linejoin="round">
+    <rect x="55" y="6" width="40" height="24" rx="8" fill="none" stroke-width="12"/>
+    <rect x="55" y="6" width="40" height="24" rx="8" fill="none" stroke="#6d7d89" stroke-width="6"/>
+    <path d="M18 44 L132 44 L122 172 Q121 176 116 176 L34 176 Q29 176 28 172 Z" fill="#8a9ba8"/>
+    <rect x="6" y="24" width="138" height="24" rx="11" fill="#6d7d89"/>
+  </g>
+  <g stroke="#6d7d89" stroke-width="5" stroke-linecap="round">
+    <path d="M47 56 L49 164"/>
+    <path d="M75 56 L75 164"/>
+    <path d="M103 56 L101 164"/>
+  </g>
+  <path d="M31 56 L38 164" stroke="#b5c4ce" stroke-width="6" stroke-linecap="round"/>
+  <rect x="12" y="28" width="126" height="7" rx="3.5" fill="#9fb0bc"/>
+</svg>

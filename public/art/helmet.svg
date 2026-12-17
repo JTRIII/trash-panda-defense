@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 70" width="140" height="70">
+  <!-- The hard hat on its own (flies off when you bonk a Hard Hat raccoon). -->
+  <g transform="translate(70,62)" stroke="#33313b" stroke-width="3" stroke-linejoin="round">
+    <path d="M-50 -10 Q-50 -60 0 -60 Q50 -60 50 -10 Z" fill="#ffc928"/>
+    <path d="M-66 -10 L66 -10 Q66 0 56 0 L-56 0 Q-66 0 -66 -10 Z" fill="#f0a800"/>
+    <path d="M-8 -59 L-8 -12 L8 -12 L8 -59" fill="#f0a800"/>
+    <ellipse cx="-24" cy="-40" rx="9" ry="5" fill="#fff2b0" stroke="none" transform="rotate(-30 -24 -40)"/>
+  </g>
+</svg>

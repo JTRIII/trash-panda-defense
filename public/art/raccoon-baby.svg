@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" width="140" height="130">
+  <!-- Baby raccoon: huge eyes, tiny body, a single hair tuft. Drawn full size, shown small. -->
+  <g transform="translate(70,74)" stroke="#33313b" stroke-width="4" stroke-linejoin="round">
+    <circle cx="-44" cy="-36" r="20" fill="#7c8291"/>
+    <circle cx="44" cy="-36" r="20" fill="#7c8291"/>
+    <ellipse cx="0" cy="2" rx="60" ry="52" fill="#b9bfca"/>
+    <path d="M-4 -48 Q-8 -66 4 -62 Q-2 -56 6 -50" fill="#7c8291"/>
+    <g stroke="none">
+      <circle cx="-44" cy="-36" r="10" fill="#f7eeea"/>
+      <circle cx="44" cy="-36" r="10" fill="#f7eeea"/>
+      <ellipse cx="0" cy="28" rx="38" ry="22" fill="#fbf8f4"/>
+      <ellipse cx="-24" cy="2" rx="25" ry="18" fill="#3a3e4c"/>
+      <ellipse cx="24" cy="2" rx="25" ry="18" fill="#3a3e4c"/>
+      <circle cx="-22" cy="3" r="13" fill="#111"/>
+      <circle cx="22" cy="3" r="13" fill="#111"/>
+      <circle cx="-17" cy="-2" r="5.5" fill="#fff"/>
+      <circle cx="27" cy="-2" r="5.5" fill="#fff"/>
+      <circle cx="-25" cy="8" r="2.5" fill="#fff"/>
+      <circle cx="19" cy="8" r="2.5" fill="#fff"/>
+      <ellipse cx="0" cy="24" rx="7" ry="5" fill="#222"/>
+      <circle cx="-38" cy="30" r="8" fill="#f4a0a8" opacity="0.7"/>
+      <circle cx="38" cy="30" r="8" fill="#f4a0a8" opacity="0.7"/>
+    </g>
+    <ellipse cx="0" cy="38" rx="6" ry="5" fill="#d9586b" stroke-width="2.5"/>
+  </g>
+</svg>

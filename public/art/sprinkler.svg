@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Lawn sprinkler: the whole image spins when it sprays. -->
+  <g stroke="#33313b" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="40" cy="64" rx="32" ry="11" fill="#4f5a64"/>
+    <rect x="34" y="28" width="12" height="36" rx="3" fill="#9aa6b2"/>
+    <rect x="12" y="14" width="56" height="20" rx="10" fill="#2f8fdd"/>
+    <circle cx="18" cy="24" r="5" fill="#bfe3ff"/>
+    <circle cx="62" cy="24" r="5" fill="#bfe3ff"/>
+  </g>
+  <rect x="20" y="17" width="34" height="5" rx="2.5" fill="#7cc2ff"/>
+  <ellipse cx="34" cy="60" rx="18" ry="4" fill="#6c7984"/>
+</svg>

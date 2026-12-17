@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" width="140" height="130">
+  <!-- Mama raccoon: warm brown fur, a flower behind the ear and a polka-dot apron. -->
+  <g transform="translate(70,72)" stroke="#33313b" stroke-width="3" stroke-linejoin="round">
+    <circle cx="-42" cy="-40" r="19" fill="#6b5a52"/>
+    <circle cx="42" cy="-40" r="19" fill="#6b5a52"/>
+    <ellipse cx="0" cy="2" rx="62" ry="50" fill="#a8968c"/>
+    <g stroke="none">
+      <circle cx="-42" cy="-40" r="9" fill="#f3e6de"/>
+      <circle cx="42" cy="-40" r="9" fill="#f3e6de"/>
+      <path d="M-9 -47 Q0 -26 9 -47 Z" fill="#6b5a52"/>
+      <ellipse cx="0" cy="26" rx="44" ry="24" fill="#f7efe8"/>
+      <ellipse cx="-23" cy="2" rx="24" ry="15" fill="#3d322e" transform="rotate(-15 -23 2)"/>
+      <ellipse cx="23" cy="2" rx="24" ry="15" fill="#3d322e" transform="rotate(15 23 2)"/>
+      <circle cx="-21" cy="2" r="9" fill="#111"/>
+      <circle cx="21" cy="2" r="9" fill="#111"/>
+      <circle cx="-18" cy="-1" r="3.5" fill="#fff"/>
+      <circle cx="24" cy="-1" r="3.5" fill="#fff"/>
+      <ellipse cx="0" cy="21" rx="8" ry="6" fill="#222"/>
+      <circle cx="-38" cy="26" r="8" fill="#f4a0a8" opacity="0.7"/>
+      <circle cx="38" cy="26" r="8" fill="#f4a0a8" opacity="0.7"/>
+      <path d="M-30 40 Q0 58 30 40 L26 52 Q0 62 -26 52 Z" fill="#e86f9a"/>
+      <circle cx="-14" cy="49" r="2.5" fill="#fff"/><circle cx="0" cy="53" r="2.5" fill="#fff"/><circle cx="14" cy="49" r="2.5" fill="#fff"/>
+    </g>
+    <g transform="translate(40,-48)">
+      <circle cx="0" cy="-9" r="7" fill="#ff8fb1"/><circle cx="9" cy="-2" r="7" fill="#ff8fb1"/>
+      <circle cx="5" cy="8" r="7" fill="#ff8fb1"/><circle cx="-6" cy="7" r="7" fill="#ff8fb1"/>
+      <circle cx="-9" cy="-3" r="7" fill="#ff8fb1"/><circle cx="0" cy="0" r="5" fill="#ffe14d"/>
+    </g>
+    <path d="M-27 -14 L-33 -20 M-22 -16 L-25 -23 M27 -14 L33 -20 M22 -16 L25 -23" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-8 32 Q-4 37 0 32 Q4 37 8 32" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

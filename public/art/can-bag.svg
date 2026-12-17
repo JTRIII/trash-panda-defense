@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 180" width="150" height="180">
+  <!-- Can tier 1: a lumpy black trash bag with a yellow tie. -->
+  <g stroke="#1b1b22" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M30 80 Q12 150 40 172 Q75 182 110 172 Q138 150 120 80 Q110 50 86 46 L64 46 Q40 50 30 80 Z" fill="#2e323d"/>
+    <path d="M64 46 L50 18 L68 30 L75 12 L82 30 L100 18 L86 46 Z" fill="#2e323d"/>
+    <rect x="58" y="38" width="34" height="11" rx="5" fill="#f2c94c"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M44 84 Q32 122 44 158" stroke="#4f5566" stroke-width="7"/>
+    <path d="M78 64 Q86 100 78 120" stroke="#3b404d" stroke-width="4"/>
+    <path d="M104 100 Q112 130 100 156" stroke="#3b404d" stroke-width="4"/>
+  </g>
+</svg>

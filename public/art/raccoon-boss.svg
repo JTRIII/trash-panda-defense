@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" width="140" height="130">
+  <!-- Boss raccoon: big, scarred, wearing a bottle-cap crown and a grumpy frown. -->
+  <g transform="translate(70,76)" stroke="#2a2830" stroke-width="3" stroke-linejoin="round">
+    <circle cx="-44" cy="-34" r="17" fill="#4a4550"/>
+    <circle cx="44" cy="-34" r="17" fill="#4a4550"/>
+    <ellipse cx="0" cy="4" rx="64" ry="48" fill="#7a7480"/>
+    <path d="M-30 -36 L-34 -66 L-18 -50 L0 -72 L18 -50 L34 -66 L30 -36 Q0 -44 -30 -36 Z" fill="#ffd23f"/>
+    <g stroke="none">
+      <circle cx="0" cy="-52" r="5" fill="#e23b3b"/>
+      <circle cx="-22" cy="-46" r="3.5" fill="#4f8fd6"/>
+      <circle cx="22" cy="-46" r="3.5" fill="#3fae5a"/>
+      <circle cx="-44" cy="-34" r="8" fill="#d9ccd0"/>
+      <circle cx="44" cy="-34" r="8" fill="#d9ccd0"/>
+      <ellipse cx="0" cy="28" rx="44" ry="22" fill="#e6e0e6"/>
+      <ellipse cx="-24" cy="4" rx="25" ry="14" fill="#1f1d24" transform="rotate(-8 -24 4)"/>
+      <ellipse cx="24" cy="4" rx="25" ry="14" fill="#1f1d24" transform="rotate(8 24 4)"/>
+      <circle cx="-21" cy="6" r="8" fill="#ff4b4b"/>
+      <circle cx="21" cy="6" r="8" fill="#ff4b4b"/>
+      <circle cx="-21" cy="6" r="3.5" fill="#111"/>
+      <circle cx="21" cy="6" r="3.5" fill="#111"/>
+      <ellipse cx="0" cy="24" rx="9" ry="6.5" fill="#222"/>
+    </g>
+    <path d="M-38 -10 L-10 -2 M38 -10 L10 -2" stroke="#1a1820" stroke-width="5" stroke-linecap="round"/>
+    <path d="M30 -14 L42 18 M34 -2 L42 -6 M37 8 L45 4" stroke="#c45a5a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-12 40 Q0 32 12 40" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-8 37 L-6 43 L-3 37 M3 37 L6 43 L8 37" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 180" width="150" height="180">
+  <!-- Tier 7: a dark steel can, lid chained shut with a padlock. -->
+  <g stroke="#1b1e24" stroke-width="3.5" stroke-linejoin="round">
+    <rect x="55" y="6" width="40" height="24" rx="8" fill="none" stroke-width="12"/>
+    <rect x="55" y="6" width="40" height="24" rx="8" fill="none" stroke="#454d57" stroke-width="6"/>
+    <path d="M16 44 L134 44 L124 172 Q123 176 118 176 L32 176 Q27 176 26 172 Z" fill="#5a6470"/>
+    <rect x="4" y="24" width="142" height="24" rx="11" fill="#454d57"/>
+  </g>
+  <g stroke="#454d57" stroke-width="5" stroke-linecap="round">
+    <path d="M47 56 L49 164"/><path d="M75 56 L75 164"/><path d="M103 56 L101 164"/>
+  </g>
+  <path d="M30 56 L37 164" stroke="#8793a0" stroke-width="6" stroke-linecap="round"/>
+  <g fill="none" stroke="#c9ced6" stroke-width="5">
+    <ellipse cx="24" cy="66" rx="9" ry="6"/><ellipse cx="40" cy="76" rx="9" ry="6"/>
+    <ellipse cx="56" cy="84" rx="9" ry="6"/><ellipse cx="94" cy="84" rx="9" ry="6"/>
+    <ellipse cx="110" cy="76" rx="9" ry="6"/><ellipse cx="126" cy="66" rx="9" ry="6"/>
+  </g>
+  <g stroke="#1b1e24" stroke-width="3">
+    <path d="M65 86 Q65 70 75 70 Q85 70 85 86" fill="none" stroke="#c9ced6" stroke-width="5"/>
+    <rect x="61" y="84" width="28" height="24" rx="5" fill="#f2c230"/>
+  </g>
+  <circle cx="75" cy="95" r="3.5" fill="#1b1e24"/>
+  <rect x="73.5" y="96" width="3" height="7" fill="#1b1e24"/>
+</svg>
