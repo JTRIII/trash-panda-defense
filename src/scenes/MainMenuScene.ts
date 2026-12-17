@@ -7,6 +7,9 @@ import { GameAudio } from '../services/AudioService';
 import { Music } from '../services/MusicService';
 import { SaveManager } from '../services/SaveManager';
 import { Upgrades } from '../systems/Upgrades';
+import { Dailies } from '../systems/Dailies';
+import { Prestige } from '../systems/Prestige';
+import { PERK_IDS } from '../config/balance';
 import { AreaPicker } from '../ui/AreaPicker';
 import { Button } from '../ui/Button';
 import { MarshmallowBadge } from '../ui/MarshmallowBadge';
@@ -14,7 +17,7 @@ import { COLORS, drawBackground, makeText } from '../ui/theme';
 import { IconText } from '../ui/IconText';
 import { fadeIn, goToScene } from '../ui/transitions';
 
-/** Title screen: pick an area, Play, Shop, Settings. */
+/** Title screen: pick an area, Play, Shop, Daily, House (prestige), Settings. */
 export class MainMenuScene extends Phaser.Scene {
   private background: Phaser.GameObjects.Image | null = null;
 
@@ -33,14 +36,23 @@ export class MainMenuScene extends Phaser.Scene {
 
     // Buttons pop in one after another.
     const play = new Button(this, cx, 890, 'PLAY', () => goToScene(this, SCENES.game), { width: 440, height: 130, fontSize: 60 });
-    const shop = new Button(this, cx, 1030, 'SHOP', () => goToScene(this, SCENES.shop), {
+    const shop = new Button(this, cx, 1025, 'SHOP', () => goToScene(this, SCENES.shop), {
       width: 440,
-      height: 110,
-      fontSize: 48,
+      height: 100,
+      fontSize: 46,
       color: COLORS.buttonSecondary,
       shadowColor: COLORS.buttonSecondaryShadow,
     });
-    [play, shop].forEach((b, i) => {
+    // Two smaller buttons side by side: daily rewards and Move House / perks.
+    const small = { width: 300, height: 96, fontSize: 38, color: 0x7a5cc4, shadowColor: 0x4b3585 };
+    const daily = new Button(this, cx - 160, 1150, 'DAILY', () => goToScene(this, SCENES.daily), { ...small, icon: ICON.gift });
+    const house = new Button(this, cx + 160, 1150, 'HOUSE', () => goToScene(this, SCENES.house), { ...small, icon: ICON.house });
+    // Red "something's waiting for you" dots.
+    if (Dailies.hasSomethingToClaim()) this.addAlertDot(daily, 150, -40);
+    const perkAffordable = PERK_IDS.some((id) => !Prestige.isPerkMaxed(id) && Prestige.caps() >= Prestige.perkCost(id));
+    if (Prestige.canMove() || perkAffordable) this.addAlertDot(house, 150, -40);
+
+    [play, shop, daily, house].forEach((b, i) => {
       b.setScale(0);
       this.tweens.add({ targets: b, scale: 1, delay: 350 + i * 120, duration: 350, ease: 'Back.easeOut' });
     });
@@ -58,7 +70,18 @@ export class MainMenuScene extends Phaser.Scene {
       play.setEnabled(unlocked);
     });
 
-    new IconText(this, cx, 1150, ICON.trash, `Trash: ${SaveManager.data.trash}`, 40, COLORS.trash);
+    // Wallets along the top, between the marshmallow badge and the gear.
+    new IconText(this, 435, 45, ICON.trash, `${SaveManager.data.trash}`, 34, COLORS.trash);
+    if (Prestige.caps() > 0 || Prestige.houseNumber() > 1) {
+      new IconText(this, 435, 92, ICON.cap, `${Prestige.caps()}`, 30, '#ffd23f');
+    }
+  }
+
+  /** Small pulsing red dot on a button's corner. */
+  private addAlertDot(button: Button, dx: number, dy: number): void {
+    const dot = this.add.circle(dx, dy, 15, 0xff3b3b).setStrokeStyle(4, 0xffffff);
+    button.add(dot);
+    this.tweens.add({ targets: dot, scale: 1.25, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
   /** Title drops in with a bounce, then wobbles slightly forever. */

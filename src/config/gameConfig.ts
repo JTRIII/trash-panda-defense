@@ -19,4 +19,6 @@ export const SCENES = {
   store: 'Store',
   settings: 'Settings',
   pause: 'Pause',
+  daily: 'Daily',
+  house: 'House',
 } as const;

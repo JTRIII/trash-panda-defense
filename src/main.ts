@@ -1,7 +1,9 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from './config/gameConfig';
+import { DailyScene } from './scenes/DailyScene';
 import { GameOverScene } from './scenes/GameOverScene';
 import { GameScene } from './scenes/GameScene';
+import { HouseScene } from './scenes/HouseScene';
 import { MainMenuScene } from './scenes/MainMenuScene';
 import { PauseScene } from './scenes/PauseScene';
 import { PreloadScene } from './scenes/PreloadScene';
@@ -32,7 +34,7 @@ const game = new Phaser.Game({
   // The first scene in the list starts automatically.
   // Order matters for overlays: scenes later in the list are drawn on top,
   // so WaveShop and GameOver come after Game.
-  scene: [PreloadScene, MainMenuScene, ShopScene, StoreScene, SettingsScene, GameScene, WaveShopScene, PauseScene, GameOverScene],
+  scene: [PreloadScene, MainMenuScene, ShopScene, StoreScene, SettingsScene, DailyScene, HouseScene, GameScene, WaveShopScene, PauseScene, GameOverScene],
 });
 
 // Handy for poking at the game from the browser console while learning: `window.game`

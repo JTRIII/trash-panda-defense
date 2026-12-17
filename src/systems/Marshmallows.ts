@@ -6,7 +6,7 @@ import { SaveManager } from '../services/SaveManager';
 const M = BALANCE.marshmallows;
 
 /** Today's date as YYYY-MM-DD in the player's own time zone (for the daily ad limit). */
-function today(): string {
+export function today(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }

@@ -13,6 +13,8 @@ import { EffectsSystem } from '../systems/EffectsSystem';
 import { InputSystem } from '../systems/InputSystem';
 import { SpawnSystem } from '../systems/SpawnSystem';
 import { Areas } from '../systems/Areas';
+import { Dailies, type QuestEvent } from '../systems/Dailies';
+import { Prestige } from '../systems/Prestige';
 import { Marshmallows } from '../systems/Marshmallows';
 import { DefenseSystem } from '../systems/DefenseSystem';
 import { Economy } from '../systems/Economy';
@@ -73,6 +75,8 @@ export class GameScene extends Phaser.Scene {
   private hudDirty = false;
   private lowHpWarning!: Phaser.GameObjects.Rectangle;
   private lowHpActive = false;
+  /** The can got hit during this wave (for the "without a scratch" quest). */
+  private canHitThisWave = false;
   private pauseButton!: Phaser.GameObjects.Container;
 
   private trashText!: IconText;
@@ -96,6 +100,7 @@ export class GameScene extends Phaser.Scene {
     this.lastHitStopAt = -Infinity;
     this.hudDirty = false;
     this.lowHpActive = false;
+    this.canHitThisWave = false;
 
     this.area = Areas.current();
     drawBackground(this, GAME_WIDTH, GAME_HEIGHT, this.area.id);
@@ -250,6 +255,7 @@ export class GameScene extends Phaser.Scene {
     this.defenses.onWaveStart();
     this.phase = 'banner';
     this.economy.startWave();
+    this.canHitThisWave = false;
     this.waveText.setText(`WAVE ${info.wave}`);
     this.showWaveBanner(info);
     GameAudio.play(SFX.waveStart);
@@ -265,11 +271,16 @@ export class GameScene extends Phaser.Scene {
 
     // Clear bonus: helps pay for the upgrades you'll need for the next waves.
     const w = this.waves.wave;
-    const bonus = Math.round((BALANCE.waves.clearBonusBase + BALANCE.waves.clearBonusPerWave * w) * this.area.trashMult);
+    const bonus = Math.round(
+      (BALANCE.waves.clearBonusBase + BALANCE.waves.clearBonusPerWave * w) * this.area.trashMult * Prestige.trashMultiplier(),
+    );
     this.economy.add(bonus);
     this.effects.floatText(GAME_WIDTH / 2, 520, `WAVE CLEAR +${bonus}`, COLORS.trash, 48);
     this.updateHud();
-    this.economy.bank();
+    this.quest({ type: 'trash', amount: bonus });
+    this.quest({ type: 'waveCleared', area: this.area.id, wave: w, noDamage: !this.canHitThisWave });
+    Prestige.recordWave(this.area.id, w);
+    this.economy.bank(); // also saves quest progress
 
     // Short pause so the last raccoon can finish flying away, then open the shop
     // on top of this (paused) scene.
@@ -433,9 +444,13 @@ export class GameScene extends Phaser.Scene {
       this.effects.pop(r.x, r.y);
     }
     this.effects.floatText(r.x, r.y - 30, `+${reward}`, COLORS.trash, 40, true);
+    this.quest({ type: 'bonk', kind: r.def.kind });
+    this.quest({ type: 'trash', amount: reward });
+    if (r.def.boss) this.quest({ type: 'boss' });
 
     // Caught a Bandit before it got away: you get your trash back.
     if (r.carrying > 0) {
+      this.quest({ type: 'catchBandit' });
       this.economy.recover(r.carrying);
       this.effects.floatText(r.x, r.y - 90, `+${r.carrying} back!`, '#7dff7a', 34);
       r.carrying = 0;
@@ -448,7 +463,16 @@ export class GameScene extends Phaser.Scene {
     this.updateHud();
   }
 
+  /** Report something to the daily quests, and cheer if one got finished. */
+  private quest(e: QuestEvent): void {
+    for (const title of Dailies.track(e)) {
+      GameAudio.play(SFX.buy);
+      this.effects.floatText(GAME_WIDTH / 2, 250, `QUEST DONE!\n${title}`, '#7dff7a', 42);
+    }
+  }
+
   private onCanDamaged(amount: number): void {
+    this.canHitThisWave = true;
     GameAudio.play(SFX.chomp);
     // Locking Lid makes damage fractional, so show one decimal when needed (e.g. "-4.7").
     const shown = Math.round(amount * 10) / 10;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Golden Bottle Cap: the prestige currency. Crimped edge, shiny gold face, star. -->
+  <path d="M32 4 L37 8 L43 6 L46 12 L52 12 L53 18 L59 21 L57 27 L61 32 L57 37 L59 43 L53 46 L52 52 L46 52 L43 58 L37 56 L32 60 L27 56 L21 58 L18 52 L12 52 L11 46 L5 43 L7 37 L3 32 L7 27 L5 21 L11 18 L12 12 L18 12 L21 6 L27 8 Z"
+        fill="#e0a81e" stroke="#5a3d06" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="18" fill="#ffd23f" stroke="#b07d0c" stroke-width="3"/>
+  <path d="M32 21 L35 29 L43 29 L37 34 L39 42 L32 37 L25 42 L27 34 L21 29 L29 29 Z" fill="#fff3b0" stroke="#b07d0c" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="24" cy="22" rx="6" ry="3" fill="#ffffff" opacity="0.6" transform="rotate(-35 24 22)"/>
+</svg>

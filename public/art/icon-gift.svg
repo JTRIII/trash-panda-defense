@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Gift box: daily rewards. -->
+  <g stroke="#2b2b36" stroke-width="3" stroke-linejoin="round">
+    <path d="M32 18 C24 6 12 8 16 16 C18 20 26 19 32 18 Z" fill="#ff5a7a"/>
+    <path d="M32 18 C40 6 52 8 48 16 C46 20 38 19 32 18 Z" fill="#ff5a7a"/>
+    <rect x="10" y="30" width="44" height="28" rx="4" fill="#4fb0e8"/>
+    <rect x="6" y="18" width="52" height="14" rx="4" fill="#6cc4f5"/>
+    <rect x="27" y="18" width="10" height="40" fill="#ff5a7a"/>
+  </g>
+  <rect x="10" y="20" width="14" height="4" rx="2" fill="#ffffff" opacity="0.5"/>
+</svg>

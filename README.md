@@ -41,6 +41,8 @@ npm run preview     # serve the production build
 | Marshmallows (balance, revive, crates) | `src/systems/Marshmallows.ts` + `BALANCE.marshmallows` |
 | Real-money purchases (stub for now)    | `src/services/PurchaseService.ts` |
 | Marshmallow store screen               | `src/scenes/StoreScene.ts`      |
+| Move House (prestige) and perks        | `src/systems/Prestige.ts` + `BALANCE.prestige`, `src/scenes/HouseScene.ts` |
+| Daily streak and quests                | `src/systems/Dailies.ts` + `BALANCE.dailies`, `src/scenes/DailyScene.ts` |
 | Sound effect recipes                   | `src/assets/SynthSounds.ts`     |
 | Background music (notes)               | `src/assets/MusicTracks.ts`     |
 | Music playback / on-off                | `src/services/MusicService.ts`  |

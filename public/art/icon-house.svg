@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- House: "Move House" (prestige). -->
+  <g stroke="#2b2b36" stroke-width="3" stroke-linejoin="round">
+    <rect x="42" y="10" width="8" height="16" fill="#b05a3c"/>
+    <path d="M6 32 L32 8 L58 32 Z" fill="#d9534f"/>
+    <rect x="12" y="30" width="40" height="28" fill="#f5e6c8"/>
+    <rect x="27" y="40" width="11" height="18" rx="2" fill="#8a5a2b"/>
+    <rect x="16" y="36" width="8" height="8" fill="#8fd3ff"/>
+    <rect x="41" y="36" width="8" height="8" fill="#8fd3ff"/>
+  </g>
+  <circle cx="35" cy="50" r="1.5" fill="#ffd23f"/>
+</svg>

@@ -87,6 +87,9 @@ export const ICON = {
   play: 'icon_play',
   fence: 'icon_fence',
   bolt: 'icon_bolt',
+  cap: 'icon_cap',
+  gift: 'icon_gift',
+  house: 'icon_house',
   // Reuse bigger art as icons too.
   raccoon: RACCOON_TEX.normal,
   slingshot: TEX.slingshot,
@@ -150,6 +153,9 @@ const ART_FILES: Record<string, [string, number, number]> = {
   [ICON.play]: ['icon-play.svg', ICON_PX, ICON_PX],
   [ICON.fence]: ['icon-fence.svg', ICON_PX, ICON_PX],
   [ICON.bolt]: ['icon-bolt.svg', ICON_PX, ICON_PX],
+  [ICON.cap]: ['icon-cap.svg', ICON_PX, ICON_PX],
+  [ICON.gift]: ['icon-gift.svg', ICON_PX, ICON_PX],
+  [ICON.house]: ['icon-house.svg', ICON_PX, ICON_PX],
 };
 
 /** Called from PreloadScene.preload(): queues every art (and audio) file. */

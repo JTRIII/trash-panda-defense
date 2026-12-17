@@ -1,5 +1,6 @@
 import { BALANCE, type DefenseId, type ShopItemId } from '../config/balance';
 import { SaveManager } from '../services/SaveManager';
+import { Prestige } from './Prestige';
 
 /** True if this shop item is a defense (rather than a can upgrade). */
 export function isDefense(id: ShopItemId): id is DefenseId {
@@ -65,14 +66,15 @@ export const Upgrades = {
     return this.level(c.requires) > 0 ? null : BALANCE.defenses[c.requires].name;
   },
 
-  /** Price of the *next* level. */
+  /** Price of the *next* level (after the Coupon Clipper perk's discount). */
   cost(id: ShopItemId): number {
+    const discount = Prestige.priceMultiplier();
     if (id === 'canTier') {
       const next = BALANCE.canTiers[Math.min(this.level(id) + 1, BALANCE.canTiers.length - 1)];
-      return next.cost;
+      return Math.round(next.cost * discount);
     }
     const c = itemConfig(id);
-    return Math.round(c.baseCost * Math.pow(c.costGrowth, this.level(id)));
+    return Math.round(c.baseCost * Math.pow(c.costGrowth, this.level(id)) * discount);
   },
 
   canAfford(cost: number): boolean {
@@ -109,20 +111,20 @@ export const Upgrades = {
     return BALANCE.canTiers[Math.min(l, BALANCE.canTiers.length - 1)];
   },
 
-  /** Tier base HP, plus Max Health's percentage bonus on top. */
+  /** Tier base HP, plus Max Health's percentage bonus on top (and the Tough Can perk). */
   maxHp(): number {
     const bonus = 1 + this.level('maxHealth') * BALANCE.upgrades.maxHealth.perLevel;
-    return Math.round(this.canTier().baseHp * bonus);
+    return Math.round(this.canTier().baseHp * bonus * Prestige.hpMultiplier());
   },
 
-  /** Extra tap reach in px around each raccoon. */
+  /** Extra tap reach in px around each raccoon (plus the Strong Arms perk). */
   bonkRadius(): number {
-    return BALANCE.bonk.baseRadius + this.level('bonkPower') * BALANCE.upgrades.bonkPower.perLevel;
+    return BALANCE.bonk.baseRadius + this.level('bonkPower') * BALANCE.upgrades.bonkPower.perLevel + Prestige.extraBonkRadius();
   },
 
-  /** Multiply trash rewards by this (1 = no bonus). */
+  /** Multiply trash rewards by this (1 = no bonus). Trash Magnet and Lucky Finds stack. */
   trashMultiplier(): number {
-    return 1 + this.level('trashMagnet') * BALANCE.upgrades.trashMagnet.perLevel;
+    return (1 + this.level('trashMagnet') * BALANCE.upgrades.trashMagnet.perLevel) * Prestige.trashMultiplier();
   },
 
   /** Multiply incoming damage by this (1 = full damage). */
@@ -138,7 +140,7 @@ export const Upgrades = {
     const c = BALANCE.defenses.slingshot;
     const l = Math.max(0, level - 1);
     return {
-      fireIntervalMs: c.fireIntervalMs * Math.pow(c.fireIntervalMultPerLevel, l),
+      fireIntervalMs: (c.fireIntervalMs * Math.pow(c.fireIntervalMultPerLevel, l)) / Prestige.defenseSpeed(),
       range: c.range + c.rangePerLevel * l,
     };
   },
@@ -147,7 +149,7 @@ export const Upgrades = {
     const c = BALANCE.defenses.sprinkler;
     const l = Math.max(0, level - 1);
     return {
-      intervalMs: c.intervalMs * Math.pow(c.intervalMultPerLevel, l),
+      intervalMs: (c.intervalMs * Math.pow(c.intervalMultPerLevel, l)) / Prestige.defenseSpeed(),
       radius: c.radius + c.radiusPerLevel * l,
       push: c.push + c.pushPerLevel * l,
     };
@@ -158,7 +160,7 @@ export const Upgrades = {
     const l = Math.max(0, level - 1);
     return {
       speed: c.speed + c.speedPerLevel * l,
-      restMs: c.restMs * Math.pow(c.restMultPerLevel, l),
+      restMs: (c.restMs * Math.pow(c.restMultPerLevel, l)) / Prestige.defenseSpeed(),
     };
   },
 
@@ -169,7 +171,7 @@ export const Upgrades = {
     return {
       radius: c.radius,
       durability: c.durability + c.durabilityPerLevel * l,
-      regenMs: c.regenMs * Math.pow(c.regenMultPerLevel, l),
+      regenMs: (c.regenMs * Math.pow(c.regenMultPerLevel, l)) / Prestige.defenseSpeed(),
       push: c.push + c.pushPerLevel * l,
       zapChance: zapLevel > 0 ? this.zapChance(zapLevel) : 0,
     };
@@ -244,7 +246,7 @@ export const Upgrades = {
   /** Price of a repair, given how many were already bought this run. */
   repairCost(boughtThisRun: number): number {
     const r = BALANCE.repair;
-    return Math.round(r.baseCost * Math.pow(r.costGrowthPerUse, boughtThisRun));
+    return Math.round(r.baseCost * Math.pow(r.costGrowthPerUse, boughtThisRun) * Prestige.priceMultiplier());
   },
 
   repairAmount(maxHp: number): number {

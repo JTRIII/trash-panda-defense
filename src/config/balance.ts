@@ -6,7 +6,7 @@
  * need to change. (Times are in milliseconds, speeds in pixels per second.)
  */
 
-import { CAN_TEX, ICON } from '../assets/AssetLoader';
+import { CAN_TEX, ICON, TEX } from '../assets/AssetLoader';
 
 // ---------------------------------------------------------------------------
 // Raccoon types
@@ -482,6 +482,55 @@ export const BALANCE = {
 
   /** Hard Hat raccoon: the helmet flies off when tapped. */
   helmetPopSpeed: 700,
+
+  /**
+   * Prestige ("Move House"). Once you get far enough, you can move to a new
+   * house: trash, upgrades and defenses reset, but you earn Golden Bottle Caps
+   * to spend on perks that are kept forever. Areas you've unlocked stay unlocked.
+   */
+  prestige: {
+    /**
+     * Your best "house wave" must be at least this to move.
+     * House wave = wave reached + the area's difficulty (so Campground wave 15 counts as 25).
+     */
+    minHouseWave: 25,
+    /** Caps earned for moving = floor(houseWave² / capsDivisor). 25 → 6, 40 → 16, 60 → 36. */
+    capsDivisor: 100,
+    /** Perks bought with caps. Price of the next level = baseCost * costGrowth^level. */
+    perks: {
+      luckyFinds: { icon: ICON.trash, name: 'Lucky Finds', baseCost: 2, costGrowth: 1.45, maxLevel: 20, perLevel: 0.2 },
+      toughCan: { icon: ICON.heart, name: 'Tough Can', baseCost: 2, costGrowth: 1.45, maxLevel: 20, perLevel: 0.1 },
+      strongArms: { icon: ICON.hammer, name: 'Strong Arms', baseCost: 3, costGrowth: 1.6, maxLevel: 8, perLevel: 4 },
+      goodBoy: { icon: TEX.dog, name: 'Good Boy Training', baseCost: 3, costGrowth: 1.6, maxLevel: 10, perLevel: 0.08 },
+      coupons: { icon: ICON.magnet, name: 'Coupon Clipper', baseCost: 4, costGrowth: 1.7, maxLevel: 10, perLevel: 0.04 },
+      nestEgg: { icon: ICON.house, name: 'Nest Egg', baseCost: 2, costGrowth: 1.8, maxLevel: 8, perLevel: 250 },
+    },
+  },
+
+  /** Daily login streak and daily quests. */
+  dailies: {
+    /**
+     * Rewards for day 1..7 of a login streak (then it starts over at day 1).
+     * `trash` is in "trash units", which grow with your best wave (see trashUnit).
+     * Missing a day resets the streak to day 1.
+     */
+    streak: [
+      { trash: 1 },
+      { marshmallows: 3 },
+      { trash: 2 },
+      { marshmallows: 5 },
+      { trash: 3 },
+      { caps: 1 },
+      { marshmallows: 10, caps: 2 },
+    ],
+    /** One trash unit = trashUnitBase + trashUnitPerWave * (your best wave in any area). */
+    trashUnitBase: 50,
+    trashUnitPerWave: 15,
+    /** Each finished quest pays 1 trash unit plus this many marshmallows. */
+    questMarshmallows: 2,
+    /** Bonus for finishing all three quests in a day. */
+    bonus: { marshmallows: 5, caps: 1 },
+  },
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -572,6 +621,9 @@ export const AREAS: AreaDef[] = [
     },
   },
 ];
+
+export type PerkId = keyof typeof BALANCE.prestige.perks;
+export const PERK_IDS = Object.keys(BALANCE.prestige.perks) as PerkId[];
 
 export type UpgradeId = keyof typeof BALANCE.upgrades;
 export const UPGRADE_IDS = Object.keys(BALANCE.upgrades) as UpgradeId[];

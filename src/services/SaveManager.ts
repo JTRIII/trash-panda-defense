@@ -64,6 +64,8 @@ class SaveManagerImpl {
         settings: { ...defaults.settings, ...parsed.settings },
         upgrades: { ...defaults.upgrades, ...parsed.upgrades },
         defenses: { ...defaults.defenses, ...parsed.defenses },
+        perks: { ...defaults.perks, ...parsed.perks },
+        daily: { ...defaults.daily, ...parsed.daily },
         bestWaveByArea: {
           ...defaults.bestWaveByArea,
           // Saves from before areas existed: their best wave was in the Backyard.
@@ -99,10 +101,14 @@ class SaveManagerImpl {
   /**
    * Change the save and write it to storage.
    * Example: `SaveManager.update(d => { d.trash += 5; });`
+   *
+   * Pass `persist = false` for changes that happen very often (like quest
+   * progress on every bonk): they stay in memory and get written by the next
+   * normal update() (wave clear, game over, shop purchase...).
    */
-  update(mutate: (data: SaveData) => void): void {
+  update(mutate: (data: SaveData) => void, persist = true): void {
     mutate(this.current);
-    void this.persist();
+    if (persist) void this.persist();
   }
 
   /** Wipe all progress (Settings → Reset progress). Sound/music choices are kept. */

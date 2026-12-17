@@ -1,5 +1,6 @@
 import { AREAS, type AreaDef, type AreaId } from '../config/balance';
 import { SaveManager } from '../services/SaveManager';
+import { Prestige } from './Prestige';
 
 /**
  * Everything about areas (Backyard, Parking Lot, …): which one is picked,
@@ -56,6 +57,7 @@ export const Areas = {
       d.bestWave = Math.max(d.bestWave, wave);
       d.bestWaveByArea[id] = Math.max(d.bestWaveByArea[id] ?? 0, wave);
     });
+    Prestige.recordWave(id, wave);
     return lockedBefore.filter((a) => this.isUnlocked(a.id)).map((a) => a.name);
   },
 };
