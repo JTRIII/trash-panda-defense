@@ -59,7 +59,9 @@ export class Raccoon extends Phaser.GameObjects.Container {
   private art: Phaser.GameObjects.Image;
   private shadow: Phaser.GameObjects.Image;
   /** Little dots (or a health bar, for bosses) showing remaining hits. */
-  private pips: Phaser.GameObjects.Graphics | null = null;
+  private pips: Phaser.GameObjects.Image | null = null;
+  /** Boss only: the red part of the health bar (cropped as HP drops). */
+  private bossFill: Phaser.GameObjects.Image | null = null;
   /** Trash bag icon bobbing above a thief that's running away with your trash. */
   private loot: Phaser.GameObjects.Image | null = null;
   /** Ninja: ms until the next teleport. */
@@ -101,8 +103,16 @@ export class Raccoon extends Phaser.GameObjects.Container {
 
     // Hit dots for tough raccoons. (The Hard Hat's helmet *is* its extra hit, so no dots.)
     if (this.maxHp > 1 && !def.helmet) {
-      this.pips = scene.add.graphics();
-      this.add(this.pips);
+      if (def.boss) {
+        // Health bar: a dark back plate plus a red fill we crop as HP drops.
+        const y = -this.hitRadius - 24 + BOSS_BAR.h / 2;
+        this.pips = scene.add.image(0, y, bossBarTexture(scene, 'back'));
+        this.bossFill = scene.add.image(-BOSS_BAR.w / 2, y, bossBarTexture(scene, 'fill')).setOrigin(0, 0.5);
+        this.add([this.pips, this.bossFill]);
+      } else {
+        this.pips = scene.add.image(0, -this.hitRadius - 14, pipTexture(scene, this.maxHp, this.hp));
+        this.add(this.pips);
+      }
       this.drawPips();
     }
 
@@ -447,36 +457,24 @@ export class Raccoon extends Phaser.GameObjects.Container {
     });
   }
 
-  /** Draws one dot per remaining hit point above the raccoon's head (bosses get a bar). */
+  /**
+   * Updates the dots (or the boss bar) above the head.
+   * These are plain images from cached textures, not Graphics: a Graphics object
+   * re-draws all its circles every frame, which was a big source of lag with
+   * lots of tough raccoons on screen.
+   */
   private drawPips(): void {
     if (!this.pips) return;
-    const g = this.pips;
-    g.clear();
-    if (this.hp <= 0) return;
-
-    if (this.def.boss) {
-      const w = 170;
-      const h = 18;
-      const y = -this.hitRadius - 24;
-      g.fillStyle(0x1a1a1a, 0.85);
-      g.fillRoundedRect(-w / 2 - 4, y - 4, w + 8, h + 8, 8);
-      g.fillStyle(0xff5a5a);
-      g.fillRoundedRect(-w / 2, y, (w * this.hp) / this.maxHp, h, 6);
+    if (this.hp <= 0) {
+      this.pips.setVisible(false);
+      this.bossFill?.setVisible(false);
       return;
     }
-
-    const spacing = 22;
-    const y = -this.hitRadius - 14;
-    const startX = -((this.maxHp - 1) * spacing) / 2;
-    for (let i = 0; i < this.maxHp; i++) {
-      const filled = i < this.hp;
-      g.fillStyle(0x1a1a1a, 0.8);
-      g.fillCircle(startX + i * spacing, y, 9);
-      if (filled) {
-        g.fillStyle(0xff5a5a);
-        g.fillCircle(startX + i * spacing, y, 6);
-      }
+    if (this.bossFill) {
+      this.bossFill.setCrop(0, 0, (BOSS_BAR.w * this.hp) / this.maxHp, BOSS_BAR.h);
+      return;
     }
+    this.pips.setTexture(pipTexture(this.scene, this.maxHp, this.hp));
   }
 
   private flashWhite(): void {
@@ -490,4 +488,53 @@ export class Raccoon extends Phaser.GameObjects.Container {
     if (this.def.tint !== undefined) this.art.setTint(this.def.tint);
     else this.art.clearTint();
   }
+}
+
+// ---------------------------------------------------------------------------
+// Cached textures for the hit dots and boss bar. Each one is drawn once with a
+// Graphics, baked into a texture, and then shared by every raccoon that needs it.
+
+const PIP_SPACING = 22;
+const PIP_OUTER = 9;
+const PIP_INNER = 6;
+const BOSS_BAR = { w: 170, h: 18, pad: 4 };
+
+/** Texture showing `hp` filled dots out of `maxHp`, e.g. "pips_4_2". */
+function pipTexture(scene: Phaser.Scene, maxHp: number, hp: number): string {
+  const key = `pips_${maxHp}_${hp}`;
+  if (scene.textures.exists(key)) return key;
+  const w = (maxHp - 1) * PIP_SPACING + PIP_OUTER * 2;
+  const h = PIP_OUTER * 2;
+  const g = scene.make.graphics({}, false);
+  for (let i = 0; i < maxHp; i++) {
+    const x = PIP_OUTER + i * PIP_SPACING;
+    g.fillStyle(0x1a1a1a, 0.8);
+    g.fillCircle(x, PIP_OUTER, PIP_OUTER);
+    if (i < hp) {
+      g.fillStyle(0xff5a5a);
+      g.fillCircle(x, PIP_OUTER, PIP_INNER);
+    }
+  }
+  g.generateTexture(key, w, h);
+  g.destroy();
+  return key;
+}
+
+/** The boss health bar's dark back plate, or its full red fill. */
+function bossBarTexture(scene: Phaser.Scene, part: 'back' | 'fill'): string {
+  const key = `boss_bar_${part}`;
+  if (scene.textures.exists(key)) return key;
+  const { w, h, pad } = BOSS_BAR;
+  const g = scene.make.graphics({}, false);
+  if (part === 'back') {
+    g.fillStyle(0x1a1a1a, 0.85);
+    g.fillRoundedRect(0, 0, w + pad * 2, h + pad * 2, 8);
+    g.generateTexture(key, w + pad * 2, h + pad * 2);
+  } else {
+    g.fillStyle(0xff5a5a);
+    g.fillRoundedRect(0, 0, w, h, 6);
+    g.generateTexture(key, w, h);
+  }
+  g.destroy();
+  return key;
 }
